@@ -1,6 +1,3 @@
-include ../mixins/index
-include ../data/site
-
 doctype html
 html(lang="en")
   head
@@ -8,20 +5,18 @@ html(lang="en")
       include ../includes/meta
 
     block title
-      title Keepsake
+      title Nothing — Technology
 
     block styles
       include ../includes/fonts
       link(rel="stylesheet", href="/src/styles/main.scss")
 
-  body#top
+  body
     block header
-      include ../components/header
 
     main
       block content
 
     block footer
-      include ../components/footer
 
     block scripts
