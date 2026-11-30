@@ -1,56 +1,93 @@
-// Design colors from Lab 7
+@use 'sass:map';
+
+// Colors from Nothing Figma
 $colors: (
-  'accent': #f95858,
-  'accent-hover': #e44646,
-  'teal': #2cd5c4,
-  'text-dark': #3a3a3c,
-  'text': #666a6e,
-  'muted': #9aa0a6,
-  'bg-light': #f0f3f4,
-  'border': #e1e5e8,
-  'footer': #2a2a2d,
-  'overlay': rgb(30 32 36 / 82%),
   'white': #fff,
+  'black': #191919,
+  'black-strong': #111,
+  'text-primary': #292929,
+  'text-secondary': #9393a3,
+  'text-muted': #7e7e83,
+  'surface-subtle': #f8f8fa,
+  'border': #e5e6e8,
+  'border-hover': #d5d7de,
+  'border-subtle': #f0f1f4,
+  'border-mobile': #dcdddf,
+  'focus': #292929,
 );
 
-// Fonts
-$font-head: 'Oswald', sans-serif;
-$font-body: 'Open Sans', sans-serif;
-$font-logo: 'Dancing Script', cursive;
+// Typography
+$font-heading: 'Space Grotesk', sans-serif;
+$font-body: 'Space Mono', monospace;
+$font-ui: 'Inter', sans-serif;
+$font-weights: (
+  'regular': 400,
+  'medium': 500,
+  'bold': 700,
+);
 
-// Spacing
+// Spacing from Figma
 $spacing: (
   1: 8px,
   2: 16px,
   3: 24px,
-  4: 40px,
+  4: 32px,
+  'form-gap': 10px,
+  'form-padding-y': 14px,
+  'form-padding-x': 16px,
+  'mobile-margin': 20px,
+  'grid-gap': 24px,
+  'button-padding-x': 48px,
+  'tablet-margin': 72px,
+  'desktop-margin': 120px,
 );
 
-// Breakpoints
-$breakpoints: (
-  md: 768px,
-  lg: 1280px,
-);
-
-// Typography
+// Typography sizes
 $font-sizes: (
-  h1: 26px,
-  cta: 22px,
-  nav: 12px,
-  quote: 16px,
-  stat: 38px,
-  logo: 22px,
+  'h1': 36px,
+  'cta': 16px,
+  'nav': 12px,
+  'quote': 16px,
+  'stat': 48px,
+  'logo': 16px,
+  'hero-mobile': 36px,
+  'hero-tablet': 48px,
+  'hero-desktop': 56px,
+  'section-mobile': 32px,
+  'section-tablet': 40px,
+  'section-desktop': 48px,
+  'category-mobile': 18px,
+  'category-tablet': 24px,
+  'product': 18px,
+  'body': 16px,
+  'label': 14px,
+  'meta': 12px,
 );
 
-// Generate CSS custom properties
+// Line heights
+$line-heights: (
+  'heading': 1,
+  'body': 1.4,
+  'button': 27px,
+);
+
+// Border radius
+$radii: (
+  'small': 4px,
+  'medium': 8px,
+);
+
+// Responsive breakpoints
+$breakpoints: (
+  md: 744px,
+  lg: 1260px,
+);
+
+// CSS custom properties
 :root {
   @each $name, $value in $colors {
     --color-#{$name}: #{$value};
   }
-
-  --font-head: #{$font-head};
-  --font-body: #{$font-body};
-  --font-logo: #{$font-logo};
 
   @each $name, $value in $spacing {
     --space-#{$name}: #{$value};
@@ -60,15 +97,67 @@ $font-sizes: (
     --fs-#{$name}: #{$value};
   }
 
+  @each $name, $value in $font-weights {
+    --font-weight-#{$name}: #{$value};
+  }
+
+  @each $name, $value in $line-heights {
+    --line-height-#{$name}: #{$value};
+  }
+
+  @each $name, $value in $radii {
+    --radius-#{$name}: #{$value};
+  }
+
+  --font-heading: #{$font-heading};
+  --font-body: #{$font-body};
+  --font-ui: #{$font-ui};
+
+  // Grid: mobile
+  --grid-columns: 2;
+  --grid-gap: 20px;
+  --grid-margin: 20px;
+
+  // Maximum content width
+  --container: 1020px;
+
+  // Temporary compatibility with Lab 9 styles
+  --color-accent: var(--color-text-primary);
+  --color-accent-hover: var(--color-black-strong);
+  --color-teal: var(--color-focus);
+  --color-text-dark: var(--color-text-primary);
+  --color-text: var(--color-text-primary);
+  --color-muted: var(--color-text-muted);
+  --color-bg-light: var(--color-surface-subtle);
+  --color-footer: var(--color-black);
+  --color-overlay: rgb(17 17 17 / 82%);
+  --font-head: var(--font-heading);
+  --font-logo: var(--font-heading);
   --section-gap: 56px;
-  --gutter: 20px;
-  --container: 1100px;
+  --gutter: var(--grid-margin);
   --header-h: 64px;
   --logo-k: 34px;
   --icon: 72px;
   --preview: 96px;
-  --cols: 1;
-  --grid-gap: 12px;
+  --cols: var(--grid-columns);
   --ratio: 1 / 0.72;
   --nav-gap: 16px;
+}
+
+// Tablet: 744px and wider
+@media (min-width: #{map.get($breakpoints, md)}) {
+  :root {
+    --grid-columns: 6;
+    --grid-gap: 24px;
+    --grid-margin: 72px;
+  }
+}
+
+// Desktop: 1260px and wider
+@media (min-width: #{map.get($breakpoints, lg)}) {
+  :root {
+    --grid-columns: 12;
+    --grid-gap: 24px;
+    --grid-margin: 120px;
+  }
 }

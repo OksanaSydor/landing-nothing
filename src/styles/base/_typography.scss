@@ -1,48 +1,59 @@
 @use '../utils' as *;
 
+// Base heading styles
 h1,
 h2,
-h3 {
-  font-family: var(--font-head);
-  font-weight: 400;
-  text-transform: uppercase;
-  color: var(--color-text-dark);
+h3,
+h4 {
+  color: var(--color-text-primary);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: normal;
+  text-transform: none;
 }
 
+// Hero heading
 h1 {
-  font-weight: 300;
-  font-size: var(--fs-h1);
-  letter-spacing: 3px;
-  line-height: 1.25;
+  font-size: var(--fs-hero-mobile);
+  line-height: 1;
 }
 
-h3 {
-  font-size: rem(16);
-  letter-spacing: 1px;
+// Section headings
+h2 {
+  font-size: var(--fs-section-mobile);
+  line-height: 1;
 }
 
-.title {
-  font-size: rem(18);
-  letter-spacing: 1.5px;
-  margin-bottom: var(--space-4);
+// Product and category headings
+h3,
+h4 {
+  font-size: var(--fs-category-mobile);
+  line-height: 1.4;
+}
 
-  &::after {
-    content: '';
-    display: inline-block;
-    width: 16px;
-    height: 2px;
-    margin-left: 12px;
-    vertical-align: middle;
-    background: var(--color-accent);
+// Tablet
+@include mq(md) {
+  h1 {
+    font-size: var(--fs-hero-tablet);
+  }
+
+  h2 {
+    font-size: var(--fs-section-tablet);
+  }
+
+  h3,
+  h4 {
+    font-size: var(--fs-category-tablet);
   }
 }
 
-.lbl,
-.chips label,
-.btn,
-.nav__link,
-.fh {
-  font: 400 var(--fs-nav) / 1 var(--font-head);
-  text-transform: uppercase;
-  letter-spacing: 1px;
+// Desktop
+@include mq(lg) {
+  h1 {
+    font-size: var(--fs-hero-desktop);
+  }
+
+  h2 {
+    font-size: var(--fs-section-desktop);
+  }
 }
