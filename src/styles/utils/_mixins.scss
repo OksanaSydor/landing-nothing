@@ -1,0 +1,42 @@
+@use 'sass:map';
+@use 'sass:math';
+@use 'variables' as vars;
+
+// Convert pixels to rem
+@function rem($px, $base: 16px) {
+  @if math.is-unitless($px) {
+    $px: $px * 1px;
+  }
+
+  @return math.div($px, $base) * 1rem;
+}
+
+// Responsive media queries
+@mixin mq($bp) {
+  $min-width: map.get(vars.$breakpoints, $bp);
+
+  @if not $min-width {
+    @error 'Unknown breakpoint: #{$bp}';
+  }
+
+  @media (min-width: $min-width) {
+    // працює на мін+
+    @content;
+  }
+}
+
+// Center elements using Flexbox
+@mixin flex-center($justify: center, $align: center, $direction: row) {
+  display: flex;
+  justify-content: $justify;
+  align-items: $align;
+  flex-direction: $direction;
+}
+
+// Visible keyboard focus
+@mixin focus-ring($color: var(--color-teal), $width: 2px, $offset: 3px) {
+  &:focus-visible {
+    outline: $width solid $color;
+    outline-offset: $offset;
+  }
+}

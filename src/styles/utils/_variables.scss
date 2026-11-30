@@ -1,0 +1,74 @@
+// Design colors from Lab 7
+$colors: (
+  'accent': #f95858,
+  'accent-hover': #e44646,
+  'teal': #2cd5c4,
+  'text-dark': #3a3a3c,
+  'text': #666a6e,
+  'muted': #9aa0a6,
+  'bg-light': #f0f3f4,
+  'border': #e1e5e8,
+  'footer': #2a2a2d,
+  'overlay': rgb(30 32 36 / 82%),
+  'white': #fff,
+);
+
+// Fonts
+$font-head: 'Oswald', sans-serif;
+$font-body: 'Open Sans', sans-serif;
+$font-logo: 'Dancing Script', cursive;
+
+// Spacing
+$spacing: (
+  1: 8px,
+  2: 16px,
+  3: 24px,
+  4: 40px,
+);
+
+// Breakpoints
+$breakpoints: (
+  md: 768px,
+  lg: 1280px,
+);
+
+// Typography
+$font-sizes: (
+  h1: 26px,
+  cta: 22px,
+  nav: 12px,
+  quote: 16px,
+  stat: 38px,
+  logo: 22px,
+);
+
+// Generate CSS custom properties
+:root {
+  @each $name, $value in $colors {
+    --color-#{$name}: #{$value};
+  }
+
+  --font-head: #{$font-head};
+  --font-body: #{$font-body};
+  --font-logo: #{$font-logo};
+
+  @each $name, $value in $spacing {
+    --space-#{$name}: #{$value};
+  }
+
+  @each $name, $value in $font-sizes {
+    --fs-#{$name}: #{$value};
+  }
+
+  --section-gap: 56px;
+  --gutter: 20px;
+  --container: 1100px;
+  --header-h: 64px;
+  --logo-k: 34px;
+  --icon: 72px;
+  --preview: 96px;
+  --cols: 1;
+  --grid-gap: 12px;
+  --ratio: 1 / 0.72;
+  --nav-gap: 16px;
+}
