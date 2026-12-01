@@ -1,0 +1,58 @@
+﻿@use '../2-tools/mixins' as *;
+
+.c-hero {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 32rem;
+  overflow: hidden;
+  background-color: var(--color-surface-subtle);
+}
+
+.c-hero__picture {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.c-hero__image {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: auto;
+  height: 100%;
+  max-width: none;
+  transform: translateX(-50%);
+  object-fit: cover;
+  object-position: center;
+}
+
+.c-hero__content {
+  position: absolute;
+  right: 0;
+  bottom: clamp(1.25rem, 7vw, 6rem);
+  left: 0;
+  z-index: 1;
+  padding-inline: var(--grid-margin);
+}
+
+.c-hero__title {
+  max-width: 12ch;
+  color: var(--color-text-primary);
+  text-wrap: balance;
+}
+
+// Desktop: image fills the width
+@include mq(lg) {
+  .c-hero {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 2520 / 1440;
+  }
+
+  .c-hero__image {
+    left: 0;
+    width: 100%;
+    transform: none;
+  }
+}

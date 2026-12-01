@@ -1,0 +1,45 @@
+header.c-header
+  .c-header__inner
+    a.c-header__logo(href="/", aria-label="Nothing home")
+      img(src="/assets/icons/logo.svg", width="172", height="24", alt="Nothing")
+
+    .c-header__actions
+      a.c-header__phone(href="tel:+12345555555", aria-label="Call +1 234 555-55-55")
+        img(src="/assets/icons/icon-phone-call.svg", width="24", height="24", alt="")
+
+      details.c-header__menu
+        summary.c-header__menu-toggle
+          span.u-sr-only Toggle navigation
+          img.c-header__menu-icon.c-header__menu-icon--default(
+            src="/assets/icons/icon-menu.svg",
+            width="24",
+            height="24",
+            alt=""
+          )
+          img.c-header__menu-icon.c-header__menu-icon--hover(
+            src="/assets/icons/icon-menu-hover.svg",
+            width="24",
+            height="24",
+            alt=""
+          )
+          img.c-header__menu-icon.c-header__menu-icon--close(
+            src="/assets/icons/icon-close.svg",
+            width="24",
+            height="24",
+            alt=""
+          )
+
+        nav.c-header__panel(aria-label="Main navigation")
+          ul.c-header__links
+            li
+              a(href="#recommended") Products
+            li
+              a(href="#categories") Store
+            li
+              a(href="#login") Login
+            li
+              a(href="#cart") Cart(0)
+
+          .c-header__menu-contact
+            a.c-header__menu-phone(href="tel:+12345555555") +1 234 555-55-55
+            a.c-header__menu-call(href="tel:+12345555555") CALL TO ORDER

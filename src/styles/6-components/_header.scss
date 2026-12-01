@@ -1,0 +1,172 @@
+.c-header {
+  position: absolute;
+  z-index: 10;
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+
+.c-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+  padding-inline: var(--grid-margin);
+}
+
+.c-header__logo {
+  display: block;
+  width: 172px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.c-header__logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.c-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.c-header__phone {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+}
+
+.c-header__phone img {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
+.c-header__menu {
+  position: static;
+}
+
+.c-header__menu-toggle {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  place-items: center;
+  cursor: pointer;
+  list-style: none;
+}
+
+.c-header__menu-toggle img {
+  display: block;
+  width: 24px;
+  height: 24px;
+  grid-area: 1 / 1;
+}
+
+.c-header__menu-toggle .c-header__menu-icon--hover,
+.c-header__menu-toggle .c-header__menu-icon--close {
+  display: none;
+}
+
+.c-header__panel {
+  position: fixed;
+  z-index: 1;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  padding: 104px var(--grid-margin) 32px;
+  background-color: #e5e6e8;
+}
+
+.c-header__menu[open] .c-header__panel {
+  display: flex;
+}
+
+.c-header__links {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  width: 100%;
+  max-width: 288px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.c-header__links a {
+  color: var(--color-text-primary);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.c-header__menu-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 48px;
+  color: var(--color-text-primary);
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+}
+
+.c-header__menu-phone {
+  font-size: 16px;
+  text-decoration: none;
+}
+
+.c-header__menu-call {
+  width: max-content;
+  border-bottom: 1px solid currentcolor;
+  padding-bottom: 4px;
+  font-size: 16px;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+@media (width >= 744px) {
+  .c-header__inner {
+    height: 96px;
+  }
+
+  .c-header__actions {
+    gap: 32px;
+  }
+
+  .c-header__phone,
+  .c-header__menu-toggle {
+    width: 32px;
+    height: 32px;
+  }
+
+  .c-header__panel {
+    padding-top: 152px;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .c-header__menu-toggle:hover .c-header__menu-icon--default {
+    display: none;
+  }
+
+  .c-header__menu-toggle:hover .c-header__menu-icon--hover {
+    display: block;
+  }
+}
+
+.c-header__menu[open] .c-header__menu-icon--default,
+.c-header__menu[open] .c-header__menu-icon--hover {
+  display: none;
+}
+
+.c-header__menu[open] .c-header__menu-icon--close {
+  display: block;
+}
