@@ -1,5 +1,63 @@
-﻿.o-grid {
+﻿@use '../2-tools/mixins' as *;
+
+.o-grid {
   display: grid;
   grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
   gap: var(--grid-gap);
+}
+
+.o-grid__item {
+  min-width: 0;
+}
+
+// Mobile: 2 columns
+@for $span from 1 through 2 {
+  .o-grid__item--span-#{$span} {
+    grid-column: span $span;
+  }
+}
+
+// Tablet: 6 columns
+@include mq(md) {
+  @for $span from 1 through 6 {
+    .o-grid__item--md-span-#{$span} {
+      grid-column: span $span;
+    }
+  }
+}
+
+// Desktop: 12 columns
+@include mq(lg) {
+  @for $span from 1 through 12 {
+    .o-grid__item--lg-span-#{$span} {
+      grid-column: span $span;
+    }
+  }
+}
+
+// Asymmetric category gallery
+.o-grid--asymmetric {
+  @include mq(md) {
+    > :nth-child(4n + 1),
+    > :nth-child(4n + 4) {
+      grid-column: span 4;
+    }
+
+    > :nth-child(4n + 2),
+    > :nth-child(4n + 3) {
+      grid-column: span 2;
+    }
+  }
+
+  @include mq(lg) {
+    > :nth-child(4n + 1),
+    > :nth-child(4n + 4) {
+      grid-column: span 8;
+    }
+
+    > :nth-child(4n + 2),
+    > :nth-child(4n + 3) {
+      grid-column: span 4;
+    }
+  }
 }

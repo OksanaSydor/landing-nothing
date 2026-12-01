@@ -139,3 +139,23 @@ SCSS організовано за семи шарами. Підключення
 Параметри сітки задаються через CSS custom properties у шарі
 `3-generic`. Об'єкти `o-container` та `o-grid` забезпечують
 повторне використання структур макета.
+
+### Grid spans and asymmetric gallery
+
+Grid items can span different numbers of columns at each breakpoint:
+
+- Mobile: one column per item in the two-column grid.
+- Tablet: responsive spans from 1 to 6 columns.
+- Desktop: responsive spans from 1 to 12 columns.
+
+The `o-grid--asymmetric` modifier arranges category cards in an alternating pattern:
+
+| Viewport         | First pair | Second pair |
+| ---------------- | ---------- | ----------- |
+| Mobile — 320px   | 1 + 1      | 1 + 1       |
+| Tablet — 744px   | 4 + 2      | 2 + 4       |
+| Desktop — 1260px | 8 + 4      | 4 + 8       |
+
+Responsive span classes use the `o-grid__item` element:
+`o-grid__item--span-*`, `o-grid__item--md-span-*` and
+`o-grid__item--lg-span-*`.
