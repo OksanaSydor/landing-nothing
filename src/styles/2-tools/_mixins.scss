@@ -1,6 +1,6 @@
-@use 'sass:map';
+﻿@use 'sass:map';
 @use 'sass:math';
-@use 'variables' as vars;
+@use '../1-settings/variables' as vars;
 
 // Convert pixels to rem
 @function rem($px, $base: 16px) {
@@ -20,7 +20,7 @@
   }
 
   @media (min-width: $min-width) {
-    // працює на мін+
+    // РїСЂР°С†СЋС” РЅР° РјС–РЅ+
     @content;
   }
 }

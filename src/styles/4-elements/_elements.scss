@@ -1,12 +1,4 @@
-@use '../utils' as *;
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+﻿@use '../2-tools/mixins' as *;
 
 html {
   scroll-padding-top: var(--header-h);
@@ -55,21 +47,4 @@ button,
 input,
 [tabindex] {
   @include focus-ring;
-}
-
-.sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-.ic {
-  width: 20px;
-  height: 20px;
-  fill: none;
-  stroke: currentcolor;
-  stroke-width: 2;
 }
