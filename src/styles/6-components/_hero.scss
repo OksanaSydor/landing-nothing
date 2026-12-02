@@ -42,6 +42,15 @@
   text-wrap: balance;
 }
 
+// Tablet: image fills the entire hero area
+@include mq(md) {
+  .c-hero__image {
+    left: 0;
+    width: 100%;
+    transform: none;
+  }
+}
+
 // Desktop: image fills the width
 @include mq(lg) {
   .c-hero {
