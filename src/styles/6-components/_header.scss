@@ -82,7 +82,7 @@
   list-style: none;
 }
 
-.c-header__menu-toggle img {
+.c-header__menu-toggle svg {
   display: block;
   width: 24px;
   height: 24px;
@@ -104,7 +104,7 @@
   background-color: #e5e6e8;
 }
 
-.c-header__menu[open] .c-header__panel {
+.c-header__menu-checkbox:checked ~ .c-header__panel {
   display: flex;
 }
 
@@ -152,12 +152,12 @@
   text-transform: uppercase;
 }
 
-.c-header__menu[open] .c-header__menu-icon--default,
-.c-header__menu[open] .c-header__menu-icon--hover {
+.c-header__menu-checkbox:checked + .c-header__menu-toggle .c-header__menu-icon--default,
+.c-header__menu-checkbox:checked + .c-header__menu-toggle .c-header__menu-icon--hover {
   display: none;
 }
 
-.c-header__menu[open] .c-header__menu-icon--close {
+.c-header__menu-checkbox:checked + .c-header__menu-toggle .c-header__menu-icon--close {
   display: block;
 }
 
@@ -174,11 +174,15 @@
     text-underline-offset: 4px;
   }
 
-  .c-header__menu:not([open]) .c-header__menu-toggle:hover .c-header__menu-icon--default {
+  .c-header__menu-checkbox:not(:checked)
+    + .c-header__menu-toggle:hover
+    .c-header__menu-icon--default {
     display: none;
   }
 
-  .c-header__menu:not([open]) .c-header__menu-toggle:hover .c-header__menu-icon--hover {
+  .c-header__menu-checkbox:not(:checked)
+    + .c-header__menu-toggle:hover
+    .c-header__menu-icon--hover {
     display: block;
   }
 }
@@ -186,7 +190,7 @@
 // Keyboard focus states
 .c-header__logo:focus-visible,
 .c-header__phone:focus-visible,
-.c-header__menu-toggle:focus-visible,
+.c-header__menu-checkbox:focus-visible + .c-header__menu-toggle,
 .c-header__link:focus-visible,
 .c-header__menu-phone:focus-visible,
 .c-header__menu-call:focus-visible {
