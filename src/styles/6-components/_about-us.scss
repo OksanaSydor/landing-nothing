@@ -1,0 +1,38 @@
+@use '../2-tools/mixins' as *;
+
+.c-about-us {
+  padding-block: var(--section-gap);
+}
+
+.c-about-us__grid {
+  row-gap: 24px;
+}
+
+.c-about-us__title {
+  margin: 0;
+  font-size: 32px;
+  line-height: 1.2;
+}
+
+.c-about-us__text {
+  font-family: 'Space Mono', monospace;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.c-about-us__text p + p {
+  margin-top: 24px;
+}
+
+@include mq(md) {
+  .c-about-us__title {
+    font-size: 40px;
+  }
+}
+
+@include mq(lg) {
+  .c-about-us__title {
+    font-size: 48px;
+  }
+}
