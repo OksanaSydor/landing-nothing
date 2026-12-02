@@ -21,6 +21,16 @@
   padding: 0;
 }
 
+.c-contact-us__field-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .c-contact-us__input,
 .c-contact-us__textarea {
   width: 100%;
@@ -48,10 +58,31 @@
   opacity: 1;
 }
 
-.c-contact-us__input:focus,
-.c-contact-us__textarea:focus {
+.c-contact-us__input:hover,
+.c-contact-us__textarea:hover {
+  border-color: #7e7e83;
+}
+
+.c-contact-us__input:focus-visible,
+.c-contact-us__textarea:focus-visible {
   border-color: #292929;
-  outline: none;
+  outline: 2px solid #292929;
+  outline-offset: 2px;
+}
+
+.c-contact-us__input:not(:placeholder-shown),
+.c-contact-us__textarea:not(:placeholder-shown) {
+  border-color: #7e7e83;
+}
+
+.c-contact-us__input:user-invalid,
+.c-contact-us__textarea:user-invalid {
+  border-color: #d32f2f;
+}
+
+.c-contact-us__button:focus-visible {
+  outline: 2px solid #292929;
+  outline-offset: 3px;
 }
 
 .c-contact-us__button {
@@ -114,6 +145,10 @@
   .c-contact-us__title {
     font-size: 40px;
   }
+
+  .c-contact-us__contacts {
+    margin-top: 32px;
+  }
 }
 
 @include mq(lg) {
@@ -123,5 +158,20 @@
 
   .c-contact-us__contacts {
     grid-column-start: 7;
+    margin-top: 0;
   }
+}
+
+.c-contact-us__value[href] {
+  text-decoration: none;
+}
+
+.c-contact-us__value[href]:hover {
+  text-decoration: underline;
+}
+
+.c-contact-us__value[href]:focus-visible {
+  border-radius: 2px;
+  outline: 2px solid #292929;
+  outline-offset: 3px;
 }

@@ -3,34 +3,48 @@ section#contact-us.c-contact-us(aria-labelledby="contact-us-title")
     .o-grid.c-contact-us__grid
       h2#contact-us-title.c-contact-us__title.o-grid__item.o-grid__item--span-2.o-grid__item--md-span-6.o-grid__item--lg-span-12 Contact us
 
-      form.c-contact-us__form.o-grid__item.o-grid__item--span-2.o-grid__item--md-span-6.o-grid__item--lg-span-5
+      form.c-contact-us__form.o-grid__item.o-grid__item--span-2.o-grid__item--md-span-6.o-grid__item--lg-span-5(
+        action="#",
+        method="get"
+      )
+        label.c-contact-us__field-label(for="contact-name") Name
         input#contact-name.c-contact-us__input(
           type="text",
           name="name",
           placeholder="Name",
-          aria-label="Name"
+          aria-label="Name",
+          autocomplete="name",
+          required
         )
+
+        label.c-contact-us__field-label(for="contact-email") Email
         input#contact-email.c-contact-us__input(
           type="email",
           name="email",
           placeholder="Email",
-          aria-label="Email"
+          aria-label="Email",
+          autocomplete="email",
+          required
         )
+
+        label.c-contact-us__field-label(for="contact-message") Message
         textarea#contact-message.c-contact-us__textarea(
           name="message",
           placeholder="Message",
-          aria-label="Message"
+          aria-label="Message",
+          required
         )
-        button.c-contact-us__button(type="button") Send
+
+        button.c-contact-us__button(type="submit") Send
 
       .c-contact-us__contacts.o-grid__item.o-grid__item--span-2.o-grid__item--md-span-4.o-grid__item--lg-span-6
         .c-contact-us__contact
           p.c-contact-us__label Phone
-          p.c-contact-us__value +1 234 5555-55-55
+          a.c-contact-us__value(href="tel:+123455555555") +1 234 5555-55-55
 
         .c-contact-us__contact
           p.c-contact-us__label Email
-          p.c-contact-us__value hello@nothing.com
+          a.c-contact-us__value(href="mailto:hello@nothing.com") hello@nothing.com
 
         .c-contact-us__contact
           p.c-contact-us__label Address
