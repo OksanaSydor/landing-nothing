@@ -1,11 +1,22 @@
 header.c-header
   .c-header__inner
     a.c-header__logo(href="/", aria-label="Nothing home")
-      img(src="/assets/icons/logo.svg", width="172", height="24", alt="Nothing")
+      img.c-header__logo-image(
+        src="/assets/icons/logo.svg",
+        width="172",
+        height="24",
+        alt="Nothing"
+      )
 
     .c-header__actions
       a.c-header__phone(href="tel:+12345555555", aria-label="Call +1 234 555-55-55")
-        img(src="/assets/icons/icon-phone-call.svg", width="24", height="24", alt="")
+        span.c-header__phone-number(aria-hidden="true") +1 234 555-55-55
+        img.c-header__phone-icon(
+          src="/assets/icons/icon-phone-call.svg",
+          width="24",
+          height="24",
+          alt=""
+        )
 
       details.c-header__menu
         summary.c-header__menu-toggle
@@ -32,13 +43,13 @@ header.c-header
         nav.c-header__panel(aria-label="Main navigation")
           ul.c-header__links
             li
-              a(href="#recommended") Products
+              a.c-header__link(href="#recommended") Products
             li
-              a(href="#categories") Store
+              a.c-header__link(href="#categories") Store
             li
-              a(href="#login") Login
+              a.c-header__link(href="#login") Login
             li
-              a(href="#cart") Cart(0)
+              a.c-header__link(href="#cart") Cart(0)
 
           .c-header__menu-contact
             a.c-header__menu-phone(href="tel:+12345555555") +1 234 555-55-55

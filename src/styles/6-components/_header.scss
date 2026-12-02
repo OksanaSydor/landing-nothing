@@ -1,3 +1,5 @@
+@use '../2-tools/mixins' as *;
+
 .c-header {
   position: absolute;
   z-index: 10;
@@ -21,7 +23,7 @@
   flex-shrink: 0;
 }
 
-.c-header__logo img {
+.c-header__logo-image {
   display: block;
   width: 100%;
   height: 100%;
@@ -34,16 +36,34 @@
 }
 
 .c-header__phone {
+  position: relative;
   display: grid;
   width: 24px;
   height: 24px;
   place-items: center;
 }
 
-.c-header__phone img {
+.c-header__phone-icon {
   display: block;
   width: 24px;
   height: 24px;
+}
+
+.c-header__phone-number {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 8px);
+  transform: translateY(-50%);
+  color: var(--color-text-primary);
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  line-height: 1.2;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.2s ease,
+    visibility 0.2s ease;
 }
 
 .c-header__menu {
@@ -99,7 +119,7 @@
   list-style: none;
 }
 
-.c-header__links a {
+.c-header__link {
   color: var(--color-text-primary);
   font-family: 'Space Grotesk', sans-serif;
   font-size: 22px;
@@ -132,7 +152,59 @@
   text-transform: uppercase;
 }
 
-@media (width >= 744px) {
+.c-header__menu[open] .c-header__menu-icon--default,
+.c-header__menu[open] .c-header__menu-icon--hover {
+  display: none;
+}
+
+.c-header__menu[open] .c-header__menu-icon--close {
+  display: block;
+}
+
+// Desktop hover states
+@media (hover: hover) and (pointer: fine) {
+  .c-header__phone:hover .c-header__phone-number,
+  .c-header__link:hover {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .c-header__link:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .c-header__menu:not([open]) .c-header__menu-toggle:hover .c-header__menu-icon--default {
+    display: none;
+  }
+
+  .c-header__menu:not([open]) .c-header__menu-toggle:hover .c-header__menu-icon--hover {
+    display: block;
+  }
+}
+
+// Keyboard focus states
+.c-header__logo:focus-visible,
+.c-header__phone:focus-visible,
+.c-header__menu-toggle:focus-visible,
+.c-header__link:focus-visible,
+.c-header__menu-phone:focus-visible,
+.c-header__menu-call:focus-visible {
+  outline: 2px solid var(--color-text-primary);
+  outline-offset: 4px;
+}
+
+.c-header__link:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.c-header__phone:focus-visible .c-header__phone-number {
+  opacity: 1;
+  visibility: visible;
+}
+
+@include mq(md) {
   .c-header__inner {
     height: 96px;
   }
@@ -150,23 +222,4 @@
   .c-header__panel {
     padding-top: 152px;
   }
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .c-header__menu-toggle:hover .c-header__menu-icon--default {
-    display: none;
-  }
-
-  .c-header__menu-toggle:hover .c-header__menu-icon--hover {
-    display: block;
-  }
-}
-
-.c-header__menu[open] .c-header__menu-icon--default,
-.c-header__menu[open] .c-header__menu-icon--hover {
-  display: none;
-}
-
-.c-header__menu[open] .c-header__menu-icon--close {
-  display: block;
 }
