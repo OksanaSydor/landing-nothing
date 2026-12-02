@@ -1,0 +1,55 @@
+@use '../2-tools/mixins' as *;
+
+.c-recommended {
+  padding-block: var(--section-gap);
+}
+
+.c-recommended__title {
+  margin-bottom: 24px;
+  font-size: 32px;
+  line-height: 1.2;
+}
+
+.c-recommended__list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.c-recommended__picture {
+  display: block;
+  overflow: hidden;
+  background-color: var(--color-surface-subtle);
+}
+
+.c-recommended__image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.c-recommended__name {
+  margin-top: 16px;
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+.c-recommended__description {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.c-recommended__price {
+  margin-top: 12px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+@include mq(lg) {
+  .c-recommended__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
