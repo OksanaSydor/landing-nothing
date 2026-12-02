@@ -1,0 +1,127 @@
+@use '../2-tools/mixins' as *;
+
+.c-contact-us {
+  padding-block: var(--section-gap);
+}
+
+.c-contact-us__grid {
+  row-gap: 48px;
+}
+
+.c-contact-us__title {
+  margin: 0;
+  font-size: 32px;
+  line-height: 1.2;
+}
+
+.c-contact-us__form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  padding: 0;
+}
+
+.c-contact-us__input,
+.c-contact-us__textarea {
+  width: 100%;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 16px;
+  background-color: #f8f8fa;
+  color: #292929;
+  font-family: 'Space Mono', monospace;
+  font-size: 14px;
+}
+
+.c-contact-us__input {
+  min-height: 56px;
+}
+
+.c-contact-us__textarea {
+  min-height: 180px;
+  resize: vertical;
+}
+
+.c-contact-us__input::placeholder,
+.c-contact-us__textarea::placeholder {
+  color: #7e7e83;
+  opacity: 1;
+}
+
+.c-contact-us__input:focus,
+.c-contact-us__textarea:focus {
+  border-color: #292929;
+  outline: none;
+}
+
+.c-contact-us__button {
+  min-height: 64px;
+  border: 1px solid #292929;
+  border-radius: 8px;
+  background-color: #292929;
+  color: #fff;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.c-contact-us__button:hover {
+  border-color: #e5e6e8;
+  background-color: #f8f8fa;
+  color: #292929;
+}
+
+.c-contact-us__button:active {
+  background-color: #191919;
+  color: #fff;
+}
+
+.c-contact-us__contacts {
+  display: grid;
+  align-content: start;
+  gap: 24px;
+}
+
+.c-contact-us__contact {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.c-contact-us__label,
+.c-contact-us__value {
+  margin: 0;
+}
+
+.c-contact-us__label {
+  color: #9393a3;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+.c-contact-us__value {
+  color: #191919;
+  font-family: 'Space Mono', monospace;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 22px;
+}
+
+@include mq(md) {
+  .c-contact-us__title {
+    font-size: 40px;
+  }
+}
+
+@include mq(lg) {
+  .c-contact-us__title {
+    font-size: 48px;
+  }
+
+  .c-contact-us__contacts {
+    grid-column-start: 7;
+  }
+}
