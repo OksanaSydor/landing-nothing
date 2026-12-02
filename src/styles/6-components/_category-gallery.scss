@@ -59,25 +59,35 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: fit-content;
-  min-width: 160px;
-  min-height: 48px;
-  margin: 32px auto 0;
-  padding: 12px 24px;
-  border: 1px solid #292929;
+  width: 100%;
+  min-height: 56px;
+  margin: 40px 0 0;
+  padding: 0 48px;
+  border: 0;
+  border-radius: 8px;
   background-color: #292929;
   color: #fff;
-  font-size: 14px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 27px;
   text-decoration: none;
   text-align: center;
   transition:
     background-color 160ms ease,
-    color 160ms ease;
+    color 160ms ease,
+    border-color 160ms ease;
 }
 
 .c-category-gallery__button:hover {
-  background-color: #fff;
+  border: 2px solid #f0f1f4;
+  background-color: #f8f8fa;
   color: #292929;
+}
+
+.c-category-gallery__button:active {
+  background-color: #111;
+  color: #fff;
 }
 
 .c-category-gallery__button:focus-visible {
@@ -85,10 +95,13 @@
   outline-offset: 4px;
 }
 
-// Tablet: 744px
 @include mq(md) {
   .c-category-gallery__list {
     gap: 56px;
+  }
+
+  .c-category-gallery__button {
+    margin-top: 56px;
   }
 
   .c-category-gallery__picture--wide {
@@ -104,8 +117,11 @@
   }
 }
 
-// Desktop: 1260px
 @include mq(lg) {
+  .c-category-gallery__button {
+    max-width: 324px;
+  }
+
   .c-category-gallery__picture--wide {
     aspect-ratio: 672 / 324;
   }
