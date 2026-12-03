@@ -1,161 +1,159 @@
 ﻿# Nothing — Technology Landing Page
 
-Адаптивний односторінковий сайт бренду Nothing.
+Адаптивний односторінковий лендінг бренду **Nothing**, створений у межах лабораторної роботи №10.
 
-**Лабораторна робота №10**
+**[Переглянути сайт на GitHub Pages](https://oksanasydor.github.io/landing-nothing/)**
 
-- Варіант: 2
-- Бренд: Nothing
-- CSS-архітектура: BEM + ITCSS
-- Макети: 320px, 744px, 1260px
+## Інформація про проєкт
 
-## Технології
+- **Лабораторна робота:** №10
+- **Варіант:** 2
+- **Бренд:** Nothing
+- **Стек:** Vite, Pug, SCSS
+- **CSS-архітектура:** BEM + ITCSS
+- **Адаптивні макети:** 320px, 744px, 1260px
+- **JavaScript:** не використовується для реалізації інтерфейсу
+- **Репозиторій:** [OksanaSydor/landing-nothing](https://github.com/OksanaSydor/landing-nothing)
 
-- **Vite** — інструмент розробки та production-збірки.
-- **Pug** — шаблонізація HTML.
-- **SCSS (Sass)** — стилізація та модульна структура стилів.
-- **PostCSS + Autoprefixer** — автоматичне додавання браузерних префіксів.
-- **Sharp** — оптимізація зображень.
-- **Stylelint** — перевірка SCSS.
-- **Prettier** — форматування коду.
-- **Husky + lint-staged** — перевірка файлів перед комітом.
-- **GitHub Actions** — автоматичне розгортання на GitHub Pages.
+## Технології та інструменти
 
-## Дизайн
+| Інструмент     | Призначення                                |
+| -------------- | ------------------------------------------ |
+| Vite           | Локальна розробка та production-збірка     |
+| Pug            | Шаблонізація та генерація HTML             |
+| SCSS / Sass    | Модульна організація стилів                |
+| BEM            | Методологія іменування CSS-класів          |
+| ITCSS          | Багаторівнева архітектура стилів           |
+| PostCSS        | Постобробка CSS                            |
+| Autoprefixer   | Автоматичне додавання браузерних префіксів |
+| Browserslist   | Визначення цільових браузерів              |
+| Sharp          | Оптимізація та конвертація зображень       |
+| Prettier       | Автоматичне форматування коду              |
+| Stylelint      | Перевірка якості SCSS                      |
+| Husky          | Запуск Git hooks                           |
+| lint-staged    | Перевірка змінених файлів перед комітом    |
+| GitHub Actions | Автоматична збірка та публікація сайту     |
+| PerfectPixel   | Порівняння верстки з макетами Figma        |
+| W3C Validator  | Перевірка валідності HTML                  |
+| Lighthouse     | Аналіз продуктивності, доступності та SEO  |
 
-Дизайн реалізується за макетами Figma для трьох ширин екрана:
+## Встановлення та запуск
 
-- Mobile — 320px.
-- Tablet — 744px.
-- Desktop — 1260px.
+### Вимоги
 
-Використані шрифти:
+- Node.js 20 або новіша LTS-версія.
+- npm.
+- Git.
+- Сучасний браузер.
 
-- Space Grotesk.
-- Space Mono.
-- Inter.
+### Встановлення залежностей
 
-## BEM-декомпозиція сторінки
-
-### Planned BEM blocks
-
-| Block             | Purpose                         |
-| ----------------- | ------------------------------- |
-| `c-header`        | Шапка сайту                     |
-| `c-navigation`    | Навігація та меню               |
-| `c-hero`          | Головне зображення та заголовок |
-| `c-product-card`  | Картка рекомендованого товару   |
-| `c-category-card` | Картка категорії товарів        |
-| `c-button`        | Кнопки та інтерактивні елементи |
-| `c-about`         | Інформація про компанію         |
-| `c-image-banner`  | Широкий графічний банер         |
-| `c-contact-form`  | Форма зворотного зв'язку        |
-| `c-contact-info`  | Контактна інформація            |
-| `c-footer`        | Нижня частина сторінки          |
-
-### Objects
-
-| Object         | Purpose                   |
-| -------------- | ------------------------- |
-| `o-container`  | Обмеження ширини контенту |
-| `o-grid`       | Сітка сторінки            |
-| `o-grid__item` | Елемент сітки             |
-
-### Utilities
-
-| Utility     | Purpose                                              |
-| ----------- | ---------------------------------------------------- |
-| `u-sr-only` | Візуально прихований, але доступний допоміжний текст |
-
-### BEM naming convention
-
-Використовується така структура назв класів:
-
-- `block` — незалежний компонент.
-- `block__element` — елемент усередині блоку.
-- `block--modifier` — модифікатор блоку.
-- `block__element--modifier` — модифікатор елемента.
-
-Приклад:
-
-```html
-<article class="c-product-card">
-  <img class="c-product-card__image" src="..." alt="Product" />
-  <h3 class="c-product-card__title">Phone (1)</h3>
-  <p class="c-product-card__price">$499.00</p>
-</article>
+```bash
+npm install
 ```
 
-## Архітектура ITCSS
+### Запуск локального сервера
 
-SCSS організовано за семи шарами. Підключення відбувається
-у визначеному порядку через `src/styles/main.scss`.
+```bash
+npm run dev
+```
 
-| Шар           | Папка          | Призначення                                                           |
-| ------------- | -------------- | --------------------------------------------------------------------- |
-| 1. Settings   | `1-settings`   | Дизайн-токени: кольори, шрифти, відступи, розміри та контрольні точки |
-| 2. Tools      | `2-tools`      | Sass-міксіни та функції                                               |
-| 3. Generic    | `3-generic`    | CSS Reset та глобальні CSS-змінні                                     |
-| 4. Elements   | `4-elements`   | Базові стилі HTML-елементів і типографіка                             |
-| 5. Objects    | `5-objects`    | Багаторазові структури макета: контейнери та сітки                    |
-| 6. Components | `6-components` | Незалежні BEM-компоненти                                              |
-| 7. Utilities  | `7-utilities`  | Допоміжні класи                                                       |
+### Production-збірка
 
-Кожен шар має власний `index.scss`, який підключає його SCSS-файли
-через `@forward`. Головний файл `main.scss` використовує всі сім шарів
-у правильному порядку.
+```bash
+npm run build
+```
 
-### Правила BEM
+Результат збірки зберігається в папці `dist/`.
 
-Для найменування класів використовуються такі конструкції:
+### Перегляд production-версії
 
-- `c-block` — незалежний компонент.
-- `c-block__element` — елемент компонента.
-- `c-block--modifier` — модифікатор компонента.
-- `c-block__element--modifier` — модифікатор елемента.
-- `o-layout` — об'єкт макета.
-- `u-helper` — допоміжний клас.
+```bash
+npm run preview
+```
 
-Префікси визначають призначення класу:
+### Перевірка форматування та якості коду
 
-- `c-` — компоненти.
-- `o-` — об'єкти.
-- `u-` — допоміжні класи.
+```bash
+npm run lint
+```
 
-Стилі кожного компонента зберігатимуться в окремому SCSS partial.
-Компоненти Nothing із таблиці вище є запланованою декомпозицією:
-їх реалізація відбуватиметься під час верстки сторінки.
+Окрема перевірка SCSS:
 
-### Адаптивна сітка
+```bash
+npm run lint:styles
+```
 
-Сітка відповідає параметрам макетів Figma:
+Перевірка форматування:
 
-| Ширина екрана    | Колонки | Проміжок | Бічні поля |
-| ---------------- | ------: | -------: | ---------: |
-| Mobile — 320px   |       2 |     20px |       20px |
-| Tablet — 744px   |       6 |     24px |       72px |
-| Desktop — 1260px |      12 |     24px |      120px |
+```bash
+npm run lint:format
+```
 
-Параметри сітки задаються через CSS custom properties у шарі
-`3-generic`. Об'єкти `o-container` та `o-grid` забезпечують
-повторне використання структур макета.
+Форматування файлів:
 
-### Grid spans and asymmetric gallery
+```bash
+npm run format
+```
 
-Grid items can span different numbers of columns at each breakpoint:
+### Оптимізація зображень
 
-- Mobile: one column per item in the two-column grid.
-- Tablet: responsive spans from 1 to 6 columns.
-- Desktop: responsive spans from 1 to 12 columns.
+```bash
+npm run images
+```
 
-The `o-grid--asymmetric` modifier arranges category cards in an alternating pattern:
+Скрипт `scripts/optimize-images.js` використовує Sharp для генерації адаптивних зображень із `src/assets/images/original/` у `public/assets/images/nothing/`.
 
-| Viewport         | First pair | Second pair |
-| ---------------- | ---------- | ----------- |
-| Mobile — 320px   | 1 + 1      | 1 + 1       |
-| Tablet — 744px   | 4 + 2      | 2 + 4       |
-| Desktop — 1260px | 8 + 4      | 4 + 8       |
+**Примітка:** запуск `npm run images` повністю перегенеровує вихідну папку оптимізованих зображень.
 
-Responsive span classes use the `o-grid__item` element:
-`o-grid__item--span-*`, `o-grid__item--md-span-*` and
-`o-grid__item--lg-span-*`.
+## Структура проєкту
+
+```text
+landing-nothing/
+├── .github/
+│   └── workflows/
+│       └── deploy.yml
+├── public/
+│   └── assets/
+│       └── images/
+│           └── nothing/
+├── scripts/
+│   └── optimize-images.js
+├── src/
+│   ├── assets/
+│   │   └── images/
+│   │       └── original/
+│   ├── components/
+│   │   ├── header.pug
+│   │   ├── hero.pug
+│   │   └── ...
+│   └── styles/
+│       ├── 1-settings/
+│       ├── 2-tools/
+│       ├── 3-generic/
+│       ├── 4-elements/
+│       ├── 5-objects/
+│       ├── 6-components/
+│       ├── 7-utilities/
+│       └── main.scss
+├── .browserslistrc
+├── .gitignore
+├── package.json
+├── package-lock.json
+├── vite.config.js
+└── README.md
+```
+
+## Архітектура Pug
+
+Pug використовується для створення HTML-розмітки сторінки.
+
+Основні принципи організації:
+
+- Розмітка поділена на окремі компоненти.
+- Повторювані елементи винесені в окремі блоки.
+- Шаблони підключаються через механізми Pug.
+- Для повторюваного вмісту використовуються цикли та дані.
+- Семантичні HTML-елементи застосовуються для правильної структури документа.
+
+Меню реалізоване без JavaScript за допомогою `checkbox
