@@ -4,6 +4,8 @@
 
 **[Переглянути сайт на GitHub Pages](https://oksanasydor.github.io/landing-nothing/)**
 
+- **Макет Figma:** [BOSE New Version (Copy)](https://www.figma.com/design/385wwLLoKgtSqiNeyrypH9/BOSE-New-Version--Copy-?node-id=6802-139&p=f&t=Thc66G0HlBc3h281-0)
+
 ## Інформація про проєкт
 
 - **Лабораторна робота:** №10
@@ -157,3 +159,33 @@ Pug використовується для створення HTML-розміт
 - Семантичні HTML-елементи застосовуються для правильної структури документа.
 
 Меню реалізоване без JavaScript за допомогою `checkbox
+
+### Скріншоти перевірки
+
+#### PerfectPixel
+
+**320 px**
+
+![PerfectPixel 320](docs/screenshots/perfectpixel-320.png)
+
+**744 px**
+
+![PerfectPixel 744](docs/screenshots/perfectpixel-744.png)
+
+**1260 px**
+
+![PerfectPixel 1260](docs/screenshots/perfectpixel-1260.png)
+
+#### W3C Validator
+
+![W3C Validator](docs/screenshots/W3C-Validator.png)
+
+#### PageSpeed Insights
+
+**Mobile**
+
+![PageSpeed Insights Mobile](docs/screenshots/pagespeed-mobile.png)
+
+**Desktop**
+
+![PageSpeed Insights Desktop](docs/screenshots/pagespeed-desktop.png)
