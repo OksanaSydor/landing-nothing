@@ -2,9 +2,8 @@
 
 .c-hero {
   position: relative;
-  height: 100vh;
-  height: 100svh;
-  min-height: 32rem;
+  height: 79svh;
+  min-height: 0;
   overflow: hidden;
   background-color: var(--color-surface-subtle);
 }
@@ -17,12 +16,11 @@
 
 .c-hero__image {
   position: absolute;
-  top: 0;
-  left: 50%;
-  width: auto;
+  inset: 0;
+  width: 100%;
   height: 100%;
   max-width: none;
-  transform: translateX(-50%);
+  transform: none;
   object-fit: cover;
   object-position: center;
 }
@@ -42,12 +40,29 @@
   text-wrap: balance;
 }
 
-// Tablet: image fills the entire hero area
+.c-hero__break--desktop {
+  display: none;
+}
+
+// Tablet
 @include mq(md) {
+  .c-hero {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 744 / 993;
+  }
+
   .c-hero__image {
     left: 0;
     width: 100%;
+    height: 100%;
     transform: none;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .c-hero__content {
+    bottom: 24px;
   }
 }
 
@@ -63,5 +78,21 @@
     left: 0;
     width: 100%;
     transform: none;
+  }
+
+  .c-hero__content {
+    bottom: 13%;
+  }
+
+  .c-hero__title {
+    max-width: 18ch;
+  }
+
+  .c-hero__break--desktop {
+    display: inline;
+  }
+
+  .c-hero__title {
+    max-width: none;
   }
 }
